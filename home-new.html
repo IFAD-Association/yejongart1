@@ -833,5 +833,79 @@
     <script src="assets/js/massively-util.js"></script>
     <script src="assets/js/massively-main.js"></script>
 
+	
+<!-- 맨 위로 이동 버튼 -->
+<style>
+    #back-to-top {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        width: 48px;
+        height: 48px;
+        border: none;
+        border-radius: 50%;
+        background: #ffffff;
+        color: #444444;
+        font-size: 25px;
+        font-weight: bold;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+        cursor: pointer;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease,
+                    background 0.3s ease;
+    }
+
+    #back-to-top.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    #back-to-top:hover {
+        background: #f2f2f2;
+    }
+
+    @media screen and (max-width: 736px) {
+        #back-to-top {
+            width: 42px;
+            height: 42px;
+            right: 16px;
+            bottom: 16px;
+            font-size: 22px;
+        }
+    }
+</style>
+
+<button id="back-to-top" type="button" aria-label="맨 위로 이동">
+    ↑
+</button>
+
+<script>
+    (function () {
+        const backToTop = document.getElementById('back-to-top');
+
+        if (!backToTop) return;
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 250) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    })();
+</script>
+
 </body>
 </html>
